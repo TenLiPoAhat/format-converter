@@ -1,0 +1,29 @@
+{
+  "name": "@format-converter/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {},
+  "devDependencies": {
+    "@format-converter/eslint-config": "workspace:*",
+    "@format-converter/typescript-config": "workspace:*"
+  },
+  "exports": {
+    "./server": "./src/server.ts"
+  },
+  "dependencies": {
+    "@format-converter/nest": "workspace:*",
+    "@nestjs/common": "^11.1.9",
+    "@nestjs/core": "^11.1.9",
+    "@nestjs/platform-express": "^11.1.9",
+    "@orpc/contract": "^1.11.3",
+    "@orpc/openapi": "^1.11.3",
+    "@orpc/server": "^1.11.3",
+    "@orpc/standard-server": "^1.11.3",
+    "@orpc/zod": "^1.11.3",
+    "@scalar/api-reference": "^1.40.0",
+    "@scalar/nestjs-api-reference": "^1.0.8",
+    "zod": "^4.1.11"
+  }
+
+}

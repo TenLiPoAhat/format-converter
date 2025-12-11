@@ -1,0 +1,67 @@
+default:
+  tags:
+    - '${RUNNERS_TAG}'
+
+stages:
+  - build
+  - deploy
+
+include:
+  - local: /ci-templates/build-template.yml
+  - local: /ci-templates/deploy-template.yml
+
+build-format-converter-integ:
+  stage: build
+  extends: .build-image
+  variables:
+    ENV: 'integ'
+    VERSION: '${CI_PIPELINE_IID}'
+    MICROSERVICE: 'format-converter'
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+      changes:
+        - apps/format-converter/**/*
+        - packages/**/*
+
+build-format-converter-prod:
+  stage: build
+  extends: .build-image
+  variables:
+    ENV: 'prod'
+    VERSION: '${CI_PIPELINE_IID}'
+    MICROSERVICE: 'format-converter'
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - apps/format-converter/**/*
+        - packages/**/*
+
+deploy-format-converter-integ:
+  stage: deploy
+  extends: .deploy-image
+  variables:
+    ENV: 'integ'
+    MICROSERVICE: 'format-converter'
+    OPENSHIFT_PROJECT_NAME: overlays-integ-format-converter
+    OPENSHIFT_HOST: 'https://api.${DEPLOYMENT_MAIN_ENV}:6443'
+    APP_VERSION: '${CI_PIPELINE_IID}'
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+      changes:
+        - apps/format-converter/**/*
+        - packages/**/*
+
+deploy-format-converter-prod:
+  stage: deploy
+  extends: .deploy-image
+  variables:
+    ENV: 'prod'
+    MICROSERVICE: 'format-converter'
+    OPENSHIFT_PROJECT_NAME: overlays-prod-format-converter
+    OPENSHIFT_HOST: 'https://api.${DEPLOYMENT_MAIN_ENV}:6443'
+    APP_VERSION: '${CI_PIPELINE_IID}'
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - apps/format-converter/**/*
+        - packages/**/*
