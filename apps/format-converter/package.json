@@ -1,5 +1,5 @@
 {
-  "name": "@format-converter/document-processor",
+  "name": "@format-converter/format-converter",
   "version": "0.0.0",
   "description": "",
   "private": true,
@@ -37,6 +37,7 @@
     "zod": "^4.1.12"
   },
   "dependencies": {
+    "@nestjs/serve-static": "5.0.3",
     "@format-converter/nest": "workspace:*",
     "@format-converter/server": "workspace:*",
     "@format-converter/types": "workspace:*",

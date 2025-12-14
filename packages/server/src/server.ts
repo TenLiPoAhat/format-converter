@@ -27,7 +27,8 @@ export async function runServer({ config, appModule, appRouter }: ServeOptions) 
   app.use(
     '/docs',
     apiReference({
-      content: spec,  
+      content: spec,
+      cdn: '/api-reference-cdn.js',
     }),
   );
 

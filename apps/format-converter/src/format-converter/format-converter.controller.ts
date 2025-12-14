@@ -1,7 +1,7 @@
 import { FormatConverterService } from './format-converter.service';
 import { Implement, ORPCGlobalContext } from '@orpc/nest';
 import { implement } from '@orpc/server';
-import { Controller, UseInterceptors } from '@nestjs/common';
+import { Controller, UploadedFile, UseInterceptors } from '@nestjs/common';
 import router from '../app.router';
 import { FileInterceptor } from '@nestjs/platform-express';
 
@@ -11,14 +11,14 @@ export class FormatConverterController {
 
   @UseInterceptors(FileInterceptor('file'))
   @Implement(router.convert)
-  async convert() {
+  async convert(@UploadedFile() file: Express.Multer.File) {
     return implement(router.convert)
       .$context<ORPCGlobalContext>()
-      .handler(({ input, context }) => {
+      .handler(({ input }) => {
         return this.formatConverterService.convert({
           ...input,
-          file: Bun.file(context.request.file!.path, {
-            type: context.request.file!.mimetype,
+          file: Bun.file(file.path, {
+            type: file.mimetype,
           }),
         });
       });
